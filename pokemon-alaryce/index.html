@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#/lista">Pokédex</a>
+
+    <!-- O atributo data-pagina será usado no TODO 8 (destacar o link ativo) -->
+    <nav class="menu" aria-label="Principal">
+      <a href="#/lista" data-pagina="lista">Lista</a>
+      <a href="#/pokemon/pikachu" data-pagina="pokemon">Pikachu</a>
+      <a href="#/digimon" data-pagina="digimon">Teste 404</a>
+    </nav>
+  </header>
+
+  <!-- Todo o conteúdo das "páginas" é injetado aqui pelo JavaScript -->
+  <main id="app" class="conteudo" aria-live="polite"></main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
