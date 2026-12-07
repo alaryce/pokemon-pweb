@@ -1,19 +1,7 @@
-/* =====================================================================
-   POKÉDEX COM URLs AMIGÁVEIS
-   ---------------------------------------------------------------------
-   Rotas que o site deve ter:
-     #/lista              -> lista dos 151 primeiros pokémons
-     #/pokemon/pikachu    -> detalhe de um pokémon (o "slug" é o nome)
-     qualquer outra coisa -> página "não encontrada" (404)
-   ===================================================================== */
 
 const API = 'https://pokeapi.co/api/v2';
 const app = document.getElementById('app');
 const cache = {};
-
-/* ---------------------------------------------------------------------
-   API (PRONTO)
-   --------------------------------------------------------------------- */
 
 async function buscarListaPokemons() {
   if (cache.lista) return cache.lista;
@@ -54,10 +42,6 @@ async function buscarPokemon(nome) {
 function urlImagem(id) {
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
 }
-
-/* ---------------------------------------------------------------------
-   TEMPLATES HTML (PRONTO)
-   --------------------------------------------------------------------- */
 
 function htmlCarregando() {
   return `<p class="aviso">Carregando...</p>`;
@@ -111,11 +95,6 @@ function htmlDetalhe(pokemon, linkVoltar) {
     </article>`;
 }
 
-/* =====================================================================
-   ======================  ZONA DOS ALUNOS  ============================
-   ===================================================================== */
-
-// TODO 1 — Ler a rota atual
 function obterRota() {
   const segmentos = location.hash
     .replace('#/', '')
@@ -125,7 +104,6 @@ function obterRota() {
   return { segmentos };
 }
 
-// TODO 2 e 3 — O roteador
 async function roteador() {
   const { segmentos } = obterRota();
 
@@ -146,11 +124,9 @@ async function roteador() {
   }
 }
 
-// TODO 4 — Ligar o roteador aos eventos do navegador
 window.addEventListener('load', roteador);
 window.addEventListener('hashchange', roteador);
 
-// TODO 5 — Página: lista de pokémons
 async function renderizarLista() {
   app.innerHTML = htmlCarregando();
 
@@ -169,7 +145,6 @@ async function renderizarLista() {
   }
 }
 
-// TODO 6 — Página: detalhe do pokémon
 async function renderizarDetalhe(slug) {
   if (!slug) {
     renderizarNaoEncontrado();
@@ -192,7 +167,6 @@ async function renderizarDetalhe(slug) {
   }
 }
 
-// TODO 7 — Página 404
 function renderizarNaoEncontrado() {
   app.innerHTML = `
     <h1>Página não encontrada</h1>
@@ -203,7 +177,6 @@ function renderizarNaoEncontrado() {
   `;
 }
 
-// TODO 8 — Destacar o link ativo no menu
 function atualizarMenu(pagina) {
   document.querySelectorAll('.menu a').forEach((link) => {
     link.classList.toggle('ativo', link.dataset.pagina === pagina);
